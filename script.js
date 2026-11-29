@@ -67,19 +67,25 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    const setSidebarOpen = (isOpen) => {
+        if (!sidebar || !sidebarOverlay || !hamburgerToggle) return;
+
+        sidebar.classList.toggle('sidebar-open', isOpen);
+        sidebarOverlay.classList.toggle('hidden', !isOpen);
+        hamburgerToggle.setAttribute('aria-expanded', String(isOpen));
+        hamburgerToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+        body.style.overflow = isOpen ? 'hidden' : 'auto';
+    };
+
     // Hamburger menu functionality
     if (hamburgerToggle && sidebar && sidebarOverlay) {
         hamburgerToggle.addEventListener('click', () => {
-            sidebar.classList.toggle('sidebar-open');
-            sidebarOverlay.classList.toggle('hidden');
-            body.style.overflow = sidebar.classList.contains('sidebar-open') ? 'hidden' : 'auto';
+            setSidebarOpen(!sidebar.classList.contains('sidebar-open'));
         });
 
         // Close sidebar when clicking overlay
         sidebarOverlay.addEventListener('click', () => {
-            sidebar.classList.remove('sidebar-open');
-            sidebarOverlay.classList.add('hidden');
-            body.style.overflow = 'auto';
+            setSidebarOpen(false);
         });
 
         // Close sidebar when clicking outside on mobile
@@ -88,18 +94,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 !sidebar.contains(e.target) && 
                 !hamburgerToggle.contains(e.target) &&
                 sidebar.classList.contains('sidebar-open')) {
-                sidebar.classList.remove('sidebar-open');
-                sidebarOverlay.classList.add('hidden');
-                body.style.overflow = 'auto';
+                setSidebarOpen(false);
             }
         });
 
         // Close sidebar on window resize to desktop
         window.addEventListener('resize', () => {
             if (window.innerWidth >= 1024) {
-                sidebar.classList.remove('sidebar-open');
-                sidebarOverlay.classList.add('hidden');
-                body.style.overflow = 'auto';
+                setSidebarOpen(false);
             }
         });
     }
@@ -118,9 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 // Close mobile sidebar after navigation
                 if (window.innerWidth < 1024) {
-                    sidebar.classList.remove('sidebar-open');
-                    sidebarOverlay.classList.add('hidden');
-                    body.style.overflow = 'auto';
+                    setSidebarOpen(false);
                 }
 
                 // Update active navigation link

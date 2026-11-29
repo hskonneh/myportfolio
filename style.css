@@ -35,6 +35,13 @@ body.dark-mode .shadow-md {
 
 /* Sidebar Navigation Styles */
 #sidebar {
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: env(safe-area-inset-bottom);
     transition: transform 0.3s ease-in-out;
 }
 
@@ -72,22 +79,23 @@ body.dark-mode .shadow-md {
     background-size: cover;
     background-position: center;
     color: white;
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100svh;
+    height: auto;
+    padding: 4rem 1rem;
 }
 
-/* Profile Picture Blinking Animation */
-@keyframes ping {
-    0% {
-        transform: scale(1);
-        opacity: 1;
-    }
-    75%, 100% {
-        transform: scale(1.1);
-        opacity: 0;
-    }
+.hero-profile-image {
+    width: min(16rem, 70vw);
+    height: auto;
+    aspect-ratio: 1;
 }
 
-.animate-ping {
-    animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+@media (max-width: 1023px) {
+    #hero {
+        padding-top: calc(5rem + env(safe-area-inset-top));
+    }
 }
 
 /* Responsive Design Enhancements */
