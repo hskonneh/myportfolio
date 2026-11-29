@@ -11,8 +11,8 @@
 </head>
 <body>
     <!-- Left Sidebar Navigation -->
-    <nav id="sidebar" class="fixed left-0 top-0 h-full w-64 bg-white dark:bg-gray-800 shadow-lg z-50 transform -translate-x-full transition-transform duration-300 ease-in-out lg:translate-x-0">
-        <div class="flex flex-col h-full">
+    <nav id="sidebar" aria-label="Main navigation" class="fixed left-0 top-0 h-full w-64 bg-white dark:bg-gray-800 shadow-lg z-50 transform -translate-x-full transition-transform duration-300 ease-in-out lg:translate-x-0">
+        <div class="flex flex-col min-h-full">
             <!-- Profile Section -->
             <div class="p-6 border-b border-gray-200 dark:border-gray-700">
                 <div class="flex items-center space-x-3">
@@ -52,7 +52,7 @@
     <!-- Mobile Header with Hamburger -->
     <header class="lg:hidden fixed top-0 left-0 right-0 bg-white dark:bg-gray-800 shadow-md z-50">
         <div class="flex justify-between items-center p-4">
-            <button id="hamburger-toggle" class="text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-lg p-2">
+            <button id="hamburger-toggle" type="button" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false" class="text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-lg p-2">
                 <i class="fas fa-bars text-xl"></i>
             </button>
             <h1 class="text-xl font-bold text-gray-900 dark:text-white">Portfolio</h1>
@@ -66,20 +66,15 @@
     <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden lg:hidden"></div>
 
     <main class="lg:ml-64">
-        <section id="hero" class="relative h-screen flex items-center justify-center text-center bg-gray-50 dark:bg-gray-900 py-16 px-4">
+        <section id="hero" class="relative flex items-center justify-center text-center bg-gray-50 dark:bg-gray-900 py-16 px-4">
             <div class="max-w-4xl mx-auto z-10">
                 <div class="relative inline-block">
-                    <div class="absolute inset-0 rounded-full bg-blue-500 animate-ping opacity-75"></div>
-                    <img src="assets/Professional_photo.png" alt="Hassan Sidique Konneh Profile Picture" class="relative w-64 h-64 rounded-full mx-auto mb-6 shadow-lg object-cover z-10">
+                    <img src="assets/Professional_photo.png" alt="Hassan Sidique Konneh Profile Picture" class="hero-profile-image relative rounded-full mx-auto mb-6 shadow-lg object-cover z-10">
                 </div>
                 <h1 id="hero-name" class="text-5xl md:text-7xl font-extrabold text-gray-900 dark:text-white leading-tight mb-4"></h1>
                 <p id="hero-title" class="text-2xl md:text-3xl text-blue-600 dark:text-blue-400 font-semibold mb-6"></p>
                 <p class="text-lg md:text-xl text-gray-700 dark:text-gray-300 mb-8">"Leveraging Technology for Positive Change"</p>
                 <p class="text-md md:text-lg text-gray-600 dark:text-gray-400 mb-10">My mission is to leverage economic insights and advanced data analytics to drive impactful solutions in development and policy-making.</p>
-                <div class="flex flex-col sm:flex-row justify-center gap-4">
-                    <a href="#projects" class="px-8 py-3 bg-blue-600 text-white text-lg font-semibold rounded-full shadow-lg hover:bg-blue-700 transition duration-300 ease-in-out transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">View My Work</a>
-                    <a href="https://www.dropbox.com/scl/fi/ii7sz5st2jumh4xjghk7t/HASSAN-SIDIQUE-KONNEH_CV__2025.pdf?rlkey=njivpddt2rb0dpp47wjwhw84i&st=vw968sml&dl=0" target="_blank" class="px-8 py-3 bg-gray-800 text-white text-lg font-semibold rounded-full shadow-lg hover:bg-gray-700 transition duration-300 ease-in-out transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-gray-500 focus:ring-opacity-50">Download CV <i class="fas fa-download ml-2"></i></a>
-                </div>
             </div>
         </section>
 
