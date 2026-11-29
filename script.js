@@ -217,41 +217,131 @@ document.addEventListener('DOMContentLoaded', () => {
     const portfolioData = {
         personalInfo: {
             name: "Hassan Sidique Konneh",
-            title: "Economist, Researcher, Data Specialist, Developer, and AI Enthusiast",
+            title: "Development Economist, Researcher, Data Specialist, Developer, and AI Enthusiast",
             email: "hssnknnh@gmail.com", // Replace with actual email
             linkedin: "https://www.linkedin.com/in/hskonneh", // Replace with actual LinkedIn
             mobile: "+232 (0) 76 458 340" // Replace with actual mobile
         },
         experience: [
             {
-                title: "Development Advisor (Jr.)",
-                company: "Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ) GmbH",
-                dates: "2025 - Present",
-                duties: [
-                    "Led data analysis projects, improving decision-making by 20%.",
-                    "Developed predictive models for market trends.",
-                    "Mentored junior analysts in advanced statistical techniques."
-                ]
+                category: "Academic",
+                theme: "academic",
+                title: "University Graduation",
+                company: "University Education",
+                focus: "Foundational academic training in technology and data science.",
+                skills: ["Technology", "Data science"],
+                impact: "Technology & data science foundation",
+                icon: "fa-graduation-cap"
             },
             {
-                title: "Data Management Specialist",
-                company: "Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ) GmbH",
-                dates: "2023 - 2024",
-                duties: [
-                    "Conducted econometric studies on development programs.",
-                    "Published research findings in peer-reviewed journals.",
-                    "Collaborated with international teams on policy recommendations."
-                ]
+                category: "Professional / Training",
+                theme: "field",
+                title: "Training of Trainers (ToT)",
+                company: "Statistics Sierra Leone",
+                focus: "Capacity building and technical training facilitation.",
+                skills: ["Capacity building", "Technical training"],
+                impact: "Capacity building",
+                icon: "fa-chalkboard-teacher"
             },
             {
+                category: "Leadership / Technical",
+                theme: "field",
+                title: "District GIS Census Technical Lead Officer",
+                company: "Statistics Sierra Leone — Census Project",
+                focus: "District-wide spatial data collection, mapping, and technical supervision.",
+                skills: ["GIS", "Spatial data", "Technical supervision"],
+                impact: "District spatial data",
+                icon: "fa-map-marked-alt"
+            },
+            {
+                category: "Data Management",
+                theme: "data",
+                title: "Data Preparation Assistant",
+                company: "Statistics Sierra Leone",
+                focus: "Data cleaning, validation, and pre-processing pipeline management.",
+                skills: ["Data cleaning", "Validation", "Pre-processing"],
+                impact: "Validated, field-ready data",
+                icon: "fa-database"
+            },
+            {
+                category: "Geospatial",
+                theme: "field",
+                title: "GIS Coding Officer",
+                company: "Statistics Sierra Leone",
+                focus: "Spatial data coding, geographic boundary mapping, and attribute assignment.",
+                skills: ["GIS", "Spatial coding", "Boundary mapping"],
+                impact: "Mapped boundaries & coded attributes",
+                icon: "fa-map"
+            },
+            {
+                category: "Technical Operations",
+                theme: "field",
+                title: "Device Provisioning and Management Assistant",
+                company: "Statistics Sierra Leone",
+                focus: "Hardware configuration, deployment, and mobile device management (MDM) for field data collection.",
+                skills: ["Device provisioning", "MDM", "Mobile data collection"],
+                impact: "Field device readiness",
+                icon: "fa-mobile-alt"
+            },
+            {
+                category: "Data Quality",
+                theme: "data",
+                title: "District Data Quality Management Officer",
+                company: "Statistics Sierra Leone",
+                focus: "Real-time data auditing, error resolution, and quality assurance during large-scale operations.",
+                skills: ["Data Quality", "Auditing", "Quality assurance"],
+                impact: "Reliable operational data",
+                icon: "fa-shield-alt"
+            },
+            {
+                category: "Software Engineering",
+                theme: "software",
+                title: "Full-Stack Web and Mobile Developer",
+                company: "Web & Mobile Development",
+                focus: "End-to-end design, development, and deployment of web and mobile applications.",
+                skills: ["Web development", "Mobile Dev", "Deployment"],
+                impact: "Designed and deployed applications",
+                icon: "fa-code"
+            },
+            {
+                category: "Data Science",
+                theme: "data",
                 title: "Data Analyst",
-                company: "Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ) GmbH",
-                dates: "2022 - 2023",
-                duties: [
-                    "Conducted econometric studies on development programs.",
-                    "Published research findings in peer-reviewed journals.",
-                    "Collaborated with international teams on policy recommendations."
-                ]
+                company: "Data Analytics",
+                focus: "Exploratory data analysis, statistical modeling, and business intelligence dashboards.",
+                skills: ["Data analysis", "Statistical modeling", "BI dashboards"],
+                impact: "Analysis to business intelligence",
+                icon: "fa-chart-bar"
+            },
+            {
+                category: "Enterprise Data",
+                theme: "data",
+                title: "Data Management Specialist",
+                company: "Data Strategy",
+                focus: "Data governance, database architecture, and enterprise data lifecycle management.",
+                skills: ["Data governance", "Database architecture", "Data lifecycle"],
+                impact: "Managed enterprise data lifecycle",
+                icon: "fa-sitemap"
+            },
+            {
+                category: "Strategy & Advisory",
+                theme: "strategy",
+                title: "Junior Advisor – Strengthening the Digital Ecosystem in Sierra Leone",
+                company: "Digital Ecosystem Development",
+                focus: "Strategic advisory on national digital infrastructure, data policy, and tech ecosystem growth.",
+                skills: ["Digital infrastructure", "Data policy", "Tech ecosystem"],
+                impact: "National digital ecosystem",
+                icon: "fa-globe"
+            },
+            {
+                category: "Future Aspirations",
+                theme: "future",
+                title: "Aspiring Data Scientist",
+                company: "Current Horizon / Next Goal",
+                focus: "Mastering advanced data science techniques, statistical modeling, and machine learning using R via DataCamp.",
+                skills: ["R", "DataCamp", "Machine learning"],
+                impact: "R-powered data science",
+                icon: "fa-flask"
             }
         ],
         projects: [
@@ -313,20 +403,82 @@ document.addEventListener('DOMContentLoaded', () => {
     if (footerLinkedin) footerLinkedin.href = portfolioData.personalInfo.linkedin;
     if (footerGithub) footerGithub.href = "https://github.com/hskonneh"; // Assuming a fixed GitHub URL for now
 
-    // Populate Experience Section
+    // Populate the career roadmap
     const experienceContainer = document.getElementById('experience-container');
     if (experienceContainer) {
-        portfolioData.experience.forEach(job => {
-            const jobDiv = document.createElement('div');
-            jobDiv.classList.add('bg-white', 'dark:bg-gray-800', 'p-6', 'rounded-lg', 'shadow-md');
-            jobDiv.innerHTML = `
-                <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-2">${job.title} at ${job.company}</h3>
-                <p class="text-blue-600 dark:text-blue-400 mb-4">${job.dates}</p>
-                <ul class="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-2">
-                    ${job.duties.map(duty => `<li>${duty}</li>`).join('')}
-                </ul>
-            `;
-            experienceContainer.appendChild(jobDiv);
+        portfolioData.experience.forEach((milestone, index) => {
+            const item = document.createElement('article');
+            item.className = `career-timeline-item timeline-${milestone.theme}`;
+            item.setAttribute('role', 'listitem');
+
+            const card = document.createElement('div');
+            card.className = 'timeline-card';
+
+            const cardHeader = document.createElement('div');
+            cardHeader.className = 'timeline-card-header';
+
+            const number = document.createElement('span');
+            number.className = 'timeline-number';
+            number.textContent = String(index + 1).padStart(2, '0');
+
+            const category = document.createElement('span');
+            category.className = 'timeline-category';
+            category.textContent = milestone.category;
+            cardHeader.append(number, category);
+
+            const title = document.createElement('h3');
+            title.className = 'timeline-title';
+            title.textContent = milestone.title;
+
+            const company = document.createElement('p');
+            company.className = 'timeline-company';
+            company.textContent = milestone.company;
+
+            const focusLabel = document.createElement('span');
+            focusLabel.className = 'timeline-label';
+            focusLabel.textContent = 'Focus';
+
+            const focus = document.createElement('p');
+            focus.className = 'timeline-focus';
+            focus.textContent = milestone.focus;
+
+            const skills = document.createElement('div');
+            skills.className = 'timeline-skills';
+            skills.setAttribute('aria-label', 'Related skills');
+            milestone.skills.forEach(skill => {
+                const badge = document.createElement('span');
+                badge.className = 'timeline-skill';
+                badge.textContent = skill;
+                skills.appendChild(badge);
+            });
+
+            const impact = document.createElement('div');
+            impact.className = 'timeline-impact';
+
+            const impactIcon = document.createElement('i');
+            impactIcon.className = 'fas fa-bullseye';
+            impactIcon.setAttribute('aria-hidden', 'true');
+
+            const impactContent = document.createElement('div');
+            const impactLabel = document.createElement('span');
+            impactLabel.className = 'timeline-label';
+            impactLabel.textContent = 'Impact focus';
+            const impactText = document.createElement('strong');
+            impactText.textContent = milestone.impact;
+            impactContent.append(impactLabel, impactText);
+            impact.append(impactIcon, impactContent);
+
+            card.append(cardHeader, title, company, focusLabel, focus, skills, impact);
+
+            const node = document.createElement('span');
+            node.className = 'timeline-node';
+            node.setAttribute('aria-hidden', 'true');
+            const icon = document.createElement('i');
+            icon.className = `fas ${milestone.icon}`;
+            node.appendChild(icon);
+
+            item.append(card, node);
+            experienceContainer.appendChild(item);
         });
     }
 

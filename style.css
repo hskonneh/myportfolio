@@ -213,3 +213,413 @@ a:focus {
         color: black !important;
     }
 }
+
+/* Career roadmap timeline */
+.career-section {
+    --timeline-ink: #1f2937;
+    --timeline-muted: #64748b;
+    --timeline-border: #e2e8f0;
+    --timeline-card: #ffffff;
+    --timeline-surface: #f8fafc;
+}
+
+.career-heading {
+    max-width: 46rem;
+    margin: 0 auto 2rem;
+    text-align: center;
+}
+
+.career-eyebrow {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    color: #2563eb;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.career-heading h2 {
+    margin-bottom: 0.75rem;
+    line-height: 1.15;
+}
+
+.career-heading p {
+    margin: 0 auto;
+    max-width: 38rem;
+    line-height: 1.7;
+}
+
+.timeline-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem 1rem;
+    margin: 0 auto 3rem;
+    padding: 0;
+    list-style: none;
+}
+
+.timeline-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: #475569;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.timeline-legend li span {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: var(--legend-color);
+}
+
+.legend-academic { --legend-color: #2563eb; }
+.legend-field { --legend-color: #059669; }
+.legend-data { --legend-color: #7c3aed; }
+.legend-software { --legend-color: #ea580c; }
+.legend-strategy { --legend-color: #0891b2; }
+.legend-future { --legend-color: #c026d3; }
+
+.career-timeline {
+    position: relative;
+    max-width: 58rem;
+    margin: 0 auto;
+}
+
+.career-timeline::before {
+    position: absolute;
+    top: 1rem;
+    bottom: 1rem;
+    left: 50%;
+    width: 2px;
+    background: linear-gradient(180deg, #2563eb 0%, #059669 25%, #7c3aed 58%, #0891b2 82%, #c026d3 100%);
+    content: "";
+    transform: translateX(-50%);
+}
+
+.career-timeline-item {
+    --timeline-accent: #2563eb;
+    --timeline-tint: #eff6ff;
+    --timeline-line: #bfdbfe;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 4.5rem minmax(0, 1fr);
+    align-items: start;
+    padding-bottom: 2rem;
+}
+
+.career-timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.timeline-academic {
+    --timeline-accent: #2563eb;
+    --timeline-tint: #eff6ff;
+    --timeline-line: #bfdbfe;
+}
+
+.timeline-field {
+    --timeline-accent: #059669;
+    --timeline-tint: #ecfdf5;
+    --timeline-line: #a7f3d0;
+}
+
+.timeline-data {
+    --timeline-accent: #7c3aed;
+    --timeline-tint: #f5f3ff;
+    --timeline-line: #ddd6fe;
+}
+
+.timeline-software {
+    --timeline-accent: #ea580c;
+    --timeline-tint: #fff7ed;
+    --timeline-line: #fed7aa;
+}
+
+.timeline-strategy {
+    --timeline-accent: #0891b2;
+    --timeline-tint: #ecfeff;
+    --timeline-line: #a5f3fc;
+}
+
+.timeline-future {
+    --timeline-accent: #c026d3;
+    --timeline-tint: #fdf4ff;
+    --timeline-line: #f5d0fe;
+}
+
+.timeline-card {
+    position: relative;
+    grid-row: 1;
+    width: 100%;
+    padding: 1.35rem;
+    border: 1px solid var(--timeline-border);
+    border-top: 3px solid var(--timeline-accent);
+    border-radius: 1rem;
+    background: var(--timeline-card);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+    color: var(--timeline-ink);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.timeline-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 34px rgba(15, 23, 42, 0.1);
+}
+
+.career-timeline-item:nth-child(odd) .timeline-card {
+    grid-column: 1;
+}
+
+.career-timeline-item:nth-child(even) .timeline-card {
+    grid-column: 3;
+}
+
+.timeline-card::before {
+    position: absolute;
+    top: 1.55rem;
+    width: 0.65rem;
+    height: 0.65rem;
+    border: 1px solid var(--timeline-border);
+    border-top: 0;
+    border-right: 0;
+    background: var(--timeline-card);
+    content: "";
+}
+
+.career-timeline-item:nth-child(odd) .timeline-card::before {
+    right: -0.37rem;
+    transform: rotate(225deg);
+}
+
+.career-timeline-item:nth-child(even) .timeline-card::before {
+    left: -0.37rem;
+    transform: rotate(45deg);
+}
+
+.timeline-card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+}
+
+.timeline-number {
+    color: var(--timeline-accent);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.timeline-category {
+    padding: 0.28rem 0.65rem;
+    border-radius: 999px;
+    background: var(--timeline-tint);
+    color: var(--timeline-accent);
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.timeline-title {
+    margin: 0 0 0.35rem;
+    color: var(--timeline-ink);
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.timeline-company {
+    margin: 0 0 1rem;
+    color: var(--timeline-accent);
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.timeline-label {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--timeline-muted);
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.timeline-focus {
+    margin: 0 0 1rem;
+    color: #475569;
+    font-size: 0.88rem;
+    line-height: 1.65;
+}
+
+.timeline-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+}
+
+.timeline-skill {
+    padding: 0.3rem 0.58rem;
+    border: 1px solid var(--timeline-line);
+    border-radius: 999px;
+    background: var(--timeline-tint);
+    color: var(--timeline-accent);
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.timeline-impact {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.75rem;
+    border-radius: 0.7rem;
+    background: var(--timeline-surface);
+}
+
+.timeline-impact > i {
+    margin-top: 0.15rem;
+    color: var(--timeline-accent);
+}
+
+.timeline-impact .timeline-label {
+    margin-bottom: 0.15rem;
+}
+
+.timeline-impact strong {
+    display: block;
+    color: var(--timeline-ink);
+    font-size: 0.8rem;
+    line-height: 1.45;
+}
+
+.timeline-node {
+    z-index: 1;
+    display: flex;
+    grid-column: 2;
+    grid-row: 1;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    margin: 0.5rem auto 0;
+    border: 3px solid var(--timeline-accent);
+    border-radius: 50%;
+    background: var(--timeline-card);
+    box-shadow: 0 0 0 5px var(--timeline-tint);
+    color: var(--timeline-accent);
+    font-size: 1rem;
+}
+
+body.dark-mode .career-section {
+    --timeline-ink: #f1f5f9;
+    --timeline-muted: #94a3b8;
+    --timeline-border: #334155;
+    --timeline-card: #1e293b;
+    --timeline-surface: #263449;
+}
+
+body.dark-mode .timeline-legend li,
+body.dark-mode .timeline-focus {
+    color: #cbd5e1;
+}
+
+body.dark-mode .timeline-card {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+body.dark-mode .timeline-card:hover {
+    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.28);
+}
+
+body.dark-mode .timeline-academic {
+    --timeline-tint: #172554;
+    --timeline-line: #1d4ed8;
+}
+
+body.dark-mode .timeline-field {
+    --timeline-tint: #022c22;
+    --timeline-line: #047857;
+}
+
+body.dark-mode .timeline-data {
+    --timeline-tint: #2e1065;
+    --timeline-line: #6d28d9;
+}
+
+body.dark-mode .timeline-software {
+    --timeline-tint: #431407;
+    --timeline-line: #c2410c;
+}
+
+body.dark-mode .timeline-strategy {
+    --timeline-tint: #083344;
+    --timeline-line: #0e7490;
+}
+
+body.dark-mode .timeline-future {
+    --timeline-tint: #4a044e;
+    --timeline-line: #a21caf;
+}
+
+@media (max-width: 767px) {
+    .career-heading h2 {
+        font-size: 2rem;
+    }
+
+    .timeline-legend {
+        justify-content: flex-start;
+        margin-bottom: 2rem;
+    }
+
+    .career-timeline {
+        padding-left: 0.1rem;
+    }
+
+    .career-timeline::before {
+        left: 1.25rem;
+    }
+
+    .career-timeline-item {
+        grid-template-columns: 2.5rem minmax(0, 1fr);
+        gap: 0.75rem;
+        padding-bottom: 1.25rem;
+    }
+
+    .career-timeline-item:nth-child(n) .timeline-card {
+        grid-column: 2;
+    }
+
+    .career-timeline-item:nth-child(n) .timeline-card::before {
+        right: auto;
+        left: -0.37rem;
+        transform: rotate(45deg);
+    }
+
+    .timeline-node {
+        grid-column: 1;
+        width: 2.5rem;
+        height: 2.5rem;
+        margin-top: 0.4rem;
+        font-size: 0.85rem;
+    }
+
+    .timeline-card {
+        padding: 1.1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .timeline-card {
+        transition: none;
+    }
+}
